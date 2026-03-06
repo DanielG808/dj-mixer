@@ -1,3 +1,3 @@
 export default function Home() {
-  return <main>dj-mixer</main>;
+  return <main>LandingPage</main>;
 }
