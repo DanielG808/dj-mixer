@@ -30,11 +30,22 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="h-full">
       <body
-        className={`${audiowide.variable} ${nunito.variable} ${pressStart2P.variable} antialiased`}
+        className={`
+          ${audiowide.variable}
+          ${nunito.variable}
+          ${pressStart2P.variable}
+          h-full
+          overflow-hidden
+          bg-(--surface)
+          text-(--text-primary)
+          antialiased
+        `}
       >
-        {children}
+        <div className="flex h-dvh w-full flex-col overflow-hidden">
+          {children}
+        </div>
       </body>
     </html>
   );
