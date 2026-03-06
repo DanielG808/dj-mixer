@@ -1,13 +1,22 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0b0f1a;
+  --surface: #121829;
+  --surface-2: #1a2236;
+
+  --foreground: #e6e9f2;
+  --muted: #9aa4bf;
+
+  --accent: #7c5cff;
+  --accent-2: #22d3ee;
+  --glow: #a78bfa;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
