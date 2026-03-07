@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Audiowide, Nunito, Press_Start_2P } from "next/font/google";
 import "./globals.css";
+import Footer from "@/src/components/layout/Footer";
 
 const audiowide = Audiowide({
   variable: "--font-audiowide",
@@ -44,7 +45,8 @@ export default function RootLayout({
         `}
       >
         <div className="flex h-dvh w-full flex-col overflow-hidden">
-          {children}
+          <main className="min-h-0 flex-1 overflow-auto">{children}</main>
+          <Footer />
         </div>
       </body>
     </html>
