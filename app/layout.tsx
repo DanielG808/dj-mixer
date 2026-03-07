@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Audiowide, Nunito, Press_Start_2P } from "next/font/google";
 import "./globals.css";
 import Footer from "@/src/components/layout/Footer";
+import { Toaster } from "sonner";
 
 const audiowide = Audiowide({
   variable: "--font-audiowide",
@@ -48,6 +49,8 @@ export default function RootLayout({
           <main className="min-h-0 flex-1 overflow-auto">{children}</main>
           <Footer />
         </div>
+
+        <Toaster richColors position="top-center" />
       </body>
     </html>
   );
