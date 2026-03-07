@@ -1,6 +1,8 @@
+import H1 from "../layout/H1";
+
 type LegalPageHeaderProps = {
   heading: string;
-  lastUpdated: string;
+  lastUpdated?: string;
   children: React.ReactNode;
 };
 
@@ -11,10 +13,12 @@ export default function LegalPageHeader({
 }: LegalPageHeaderProps) {
   return (
     <div className="space-y-3">
-      <h1 className="font-(family-name:--font-audiowide) text-3xl text-white">
-        {heading}
-      </h1>
-      <p className="text-sm text-white/60">Last updated: {lastUpdated}</p>
+      <H1 className="text-3xl text-white">{heading}</H1>
+
+      {lastUpdated && (
+        <p className="text-sm text-white/60">Last updated: {lastUpdated}</p>
+      )}
+
       {children}
     </div>
   );
