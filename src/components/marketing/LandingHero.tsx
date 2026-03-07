@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import GradientBackground from "../layout/GradientBackground";
+import H1 from "../layout/H1";
 
 export default function LandingHero() {
   return (
@@ -9,9 +10,7 @@ export default function LandingHero() {
       <GradientBackground />
 
       <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center px-6 text-center">
-        <h1 className="font-(family-name:--font-audiowide) text-5xl tracking-tight text-white sm:text-6xl">
-          DJ Mixer
-        </h1>
+        <H1>DJ Mixer</H1>
 
         <p className="mt-6 text-lg text-white/70 sm:text-xl">
           Spotify DJ Performance Console
