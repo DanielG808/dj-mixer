@@ -20,7 +20,7 @@ export default function LandingPageNav() {
       </Link>
 
       <Link
-        href="#learn"
+        href="/about"
         className="inline-flex h-12 px-8 items-center justify-center rounded-md text-sm font-medium text-white/60 transition border border-transparent hover:text-white hover:bg-white/5 hover:border-white/15"
       >
         Learn more

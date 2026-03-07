@@ -22,7 +22,7 @@ const pressStart2P = Press_Start_2P({
 });
 
 export const metadata: Metadata = {
-  title: "DJ Mixer",
+  title: "Audio Pilot OS",
   description: "DJ mixer for Wei",
 };
 
