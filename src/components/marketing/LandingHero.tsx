@@ -1,6 +1,7 @@
 import GradientBackground from "../layout/GradientBackground";
 import H1 from "../layout/H1";
 import LandingPageNav from "./LandingPageNav";
+import MarketingStatement from "./MarketingStatement";
 
 export default function LandingHero() {
   return (
@@ -8,15 +9,7 @@ export default function LandingHero() {
       <GradientBackground />
 
       <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center px-6 text-center">
-        <H1>DJ Mixer</H1>
-
-        <p className="mt-6 text-lg text-white/70 sm:text-xl">
-          Spotify DJ Performance Console
-        </p>
-
-        <p className="mt-4 max-w-xl text-sm text-white/50 sm:text-base">
-          Perform your playlists. Shape the vibe. Control the room.
-        </p>
+        <MarketingStatement />
 
         <LandingPageNav />
       </div>
