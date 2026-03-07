@@ -3,7 +3,7 @@ import H1 from "../layout/H1";
 export default function MarketingStatement() {
   return (
     <>
-      <H1>DJ Mixer</H1>
+      <H1>Audio Pilot OS</H1>
 
       <p className="mt-6 text-lg text-white/70 sm:text-xl">
         Spotify DJ Performance Console
