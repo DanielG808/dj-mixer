@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import GradientBackground from "../layout/GradientBackground";
 
 export default function LandingHero() {
   return (
-    <section className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[var(--surface)]">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(167,139,250,0.15),transparent_40%),radial-gradient(circle_at_70%_60%,rgba(34,211,238,0.12),transparent_40%)]" />
+    <section className="relative flex min-h-screen items-center justify-center overflow-hidden bg-(--surface)">
+      <GradientBackground />
 
       <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center px-6 text-center">
         <h1 className="font-(family-name:--font-audiowide) text-5xl tracking-tight text-white sm:text-6xl">
