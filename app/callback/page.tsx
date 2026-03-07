@@ -4,9 +4,11 @@ import { useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 
 import {
+  clearStoredPkceVerifier,
   clearStoredSpotifyAuthState,
   getStoredSpotifyAuthState,
 } from "@/src/lib/spotify/pkce";
+import { exchangeCodeForToken } from "@/src/lib/spotify/token";
 import Surface from "@/src/components/layout/Surface";
 
 export default function CallbackPage() {
@@ -34,20 +36,35 @@ export default function CallbackPage() {
       ? "Missing authorization code."
       : !state || !storedState || state !== storedState
         ? "Invalid Spotify auth state."
-        : "Spotify authorization confirmed.";
+        : "Completing Spotify sign-in...";
 
   useEffect(() => {
-    if (status !== "ready" || !code) {
-      return;
+    if (status !== "ready" || !code) return;
+
+    const authCode = code;
+    let cancelled = false;
+
+    async function run() {
+      try {
+        const token = await exchangeCodeForToken(authCode);
+        if (cancelled) return;
+
+        clearStoredSpotifyAuthState();
+        clearStoredPkceVerifier();
+
+        console.log("Spotify token", token);
+
+        router.replace("/app");
+      } catch (err) {
+        console.error(err);
+      }
     }
 
-    clearStoredSpotifyAuthState();
+    run();
 
-    const timeout = window.setTimeout(() => {
-      router.replace(`/callback?code=${encodeURIComponent(code)}`);
-    }, 250);
-
-    return () => window.clearTimeout(timeout);
+    return () => {
+      cancelled = true;
+    };
   }, [code, router, status]);
 
   return (
@@ -58,7 +75,7 @@ export default function CallbackPage() {
 
         {status === "ready" ? (
           <p className="mt-6 text-xs uppercase tracking-[0.2em] text-emerald-300">
-            Ready for token exchange
+            Exchanging token…
           </p>
         ) : (
           <p className="mt-6 text-xs uppercase tracking-[0.2em] text-rose-300">
