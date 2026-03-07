@@ -3,6 +3,7 @@
 import Link from "next/link";
 import GradientBackground from "../layout/GradientBackground";
 import H1 from "../layout/H1";
+import Image from "next/image";
 
 export default function LandingHero() {
   return (
@@ -23,9 +24,15 @@ export default function LandingHero() {
         <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row">
           <Link
             href="/api/auth/spotify/login"
-            className="inline-flex h-12 items-center justify-center rounded-md bg-[#1DB954] px-8 text-sm font-semibold text-black transition hover:brightness-110 active:brightness-95"
+            className="inline-flex h-12 items-center justify-center rounded-md bg-[#1DB954] px-8 space-x-2 text-sm font-semibold text-black transition hover:brightness-115 active:brightness-95"
           >
-            Sign in with Spotify
+            <span>Sign in with Spotify</span>
+            <Image
+              src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/spotify.svg"
+              alt="Spotify"
+              width={25}
+              height={25}
+            />
           </Link>
 
           <Link
